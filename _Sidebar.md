@@ -7,7 +7,7 @@
 # Tools steps
 
 1. [Blstap Step](https://github.com/PaulineGHG/Meneval/wiki/1-Blastp-Step)
-2.
+2. [Holobiont Step](https://github.com/PaulineGHG/Meneval/wiki/2-Holobiont-step)
 3.
 4.
 
