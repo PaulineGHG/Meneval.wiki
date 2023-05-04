@@ -1,1 +1,85 @@
-Files wiki
+# Files Required
+
+Different files are required or optional depending on which steps of the 
+tool will be running.
+
+
+Files that must be placed in the correct folders after `meneval --init` command esxecution.
+
+## REQUIRED
+
+### Network
+
+- A `<species>.padmet` network at padmet format with the `.pademt` extension.
+  - Stored in `Input/Networks/` folder
+  - Example of such a file here : [species.padmet](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/Networks/CFT073.padmet) 
+
+
+### Seeds
+
+- A `seeds.tsv` file (1 column) listing all the MetaCyc IDs of the seeds compounds.
+  - Stored in `Input/Seeds/` folder
+  - Example of such a file here : [seeds.tsv](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/Seeds/seeds.tsv) 
+
+Overview : 
+
+| SULFATE |
+| ------- |
+| CL-     |
+| NITRATE |
+| ...     |
+
+
+- An `artefacts.tsv` file (1 column) listing all the MetaCyc IDs of the artefacts compounds.
+  - Stored in `Input/Seeds/` folder
+  - Example of such a file here : [artefacts.tsv](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/Seeds/artefacts.tsv) 
+
+Overview : 
+
+| ATP   |
+|-------|
+| ADP   |
+| NADP  |
+| ...   |
+
+
+### Targets
+
+
+- A `targets.tsv` file (2 columns) listing all the MetaCyc IDs of the targets compounds and their quantity.
+  - Stored in `Input/Targets/` folder
+  - Example of such a file here : [targets.tsv](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/Targets/targets.tsv) 
+
+Overview : 
+
+| 1.123 | L-ALPHA-ALANINE |
+|-------|-----------------|
+| 2.234 | ARG             |
+| 3.345 | ASN             |
+| ...   | ...             |
+
+
+### DataBase
+
+- A `<database>.padmet` database padmet file with the `.padmet` extension.
+  - Stored in `Input/DataBase/` folder
+  - Example of such a file here : [database.padmet](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/DataBase/metacyc_26.0_prot70.padmet) 
+
+A `<prot70>.fasta`
+
+## OPTIONAL
+
+### Species Sequences
+
+**If Blastp step :** 
+- The `<species>.faa` species proteome file with `.faa` extension.
+  - Stored in `Input/Species_seq/` folder
+  - Example of such a file here : [species.faa](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/Species_seq/CFT073.faa) 
+
+**If Tblastn check in Blastp step :**
+- The `<species>.fna` species genome file with `.fna` extension.
+  - Stored in `Input/Species_seq/` folder
+  - Example of such a file here : [species.fna](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/Species_seq/CFT073.fna) 
+
+
+### Holobiont
