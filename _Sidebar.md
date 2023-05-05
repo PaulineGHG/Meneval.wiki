@@ -11,7 +11,7 @@
 
 # Tools steps
 
-1. [Blstap Step](https://github.com/PaulineGHG/Meneval/wiki/1-Blastp-Step)
+1. [Blastp Step](https://github.com/PaulineGHG/Meneval/wiki/1-Blastp-Step)
 2. [Holobiont Step](https://github.com/PaulineGHG/Meneval/wiki/2-Holobiont-step)
 3. [Aucome step](https://github.com/PaulineGHG/Meneval/wiki/3-Aucome-Step)
 4. [Fill step](https://github.com/PaulineGHG/Meneval/wiki/4-Fill-Step)
