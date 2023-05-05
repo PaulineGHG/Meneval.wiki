@@ -125,8 +125,17 @@ They are complete so can be downloaded to be used for Meneval runs.
 ### Holobiont
 
 **If Holobiont step :** 
-- The `reactions.tsv` file obtained with `padmet compare_padmet` script on all holobiont padmet networks desired.
+- The `reactions.tsv` file comparing holobiont padmet networks desired.
   - Stored in `Input/Holobiont/` folder
+
+This file compare all the reactions present in different networks.
+It can be obtained by running the command :
+
+```commandline
+padmet compare_padmet --padmet=IN_DIR --output=OUT_DIR --padmetRef=DATABASE.padmet -v
+```
+
+The `IN_DIR` filled by all the padmet networks of the desired holobiont species. 
 
 ### AuCoMe
 
