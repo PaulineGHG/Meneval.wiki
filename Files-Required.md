@@ -99,7 +99,7 @@ padmet pgdb_to_padmet --pgdb=DIR_METACYC_PGDB --output=DATABASE.padmet
 --version=METACYC_VERSION --db=MetaCyc --prot-ids70 -v
 ``` 
 
-This command will create the 2 :
+This command will create the 2 files :
 
 - `<database>.padmet`
 - `proteins_seq_ids_reduced_70.fasta`
