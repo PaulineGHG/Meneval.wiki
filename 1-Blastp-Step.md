@@ -1,1 +1,6 @@
-BlastP wiki
+# BLASTP STEP
+
+```commandline
+meneval --blastp
+```
+

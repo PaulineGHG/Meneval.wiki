@@ -1,1 +1,5 @@
-Workflow wiki
+# Workflow
+
+```commandline
+meneval --workflow
+```
