@@ -43,4 +43,3 @@ Will search if reactions proposed by Meneco are found in at least 1 holobiont ne
 **3. Network enrichment**
 
 All the reactions that were found in holobiont networks will be added to the network.
-
