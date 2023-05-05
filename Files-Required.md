@@ -93,6 +93,19 @@ Overview :
   - Stored in `Input/DataBase/` folder
   - Example of such a file here : [prot70.fasta](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/DataBase/proteins_seq_ids_reduced_70.fasta) 
 
+The files are obtained running :
+```commandline
+padmet pgdb_to_padmet --pgdb=DIR_METACYC_PGDB --output=DATABASE.padmet 
+--version=METACYC_VERSION --db=MetaCyc --prot-ids70 -v
+``` 
+
+This command will create the 2 :
+
+- `<database>.padmet`
+- `proteins_seq_ids_reduced_70.fasta`
+
+The Example files linked above are the ones obtained from version 26.0 of MetaCyc. 
+They are complete so can be downloaded to be used for Meneval runs.
 
 ## OPTIONAL
 
