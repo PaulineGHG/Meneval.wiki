@@ -7,14 +7,9 @@ reactions proposed by the Gap-Filling tool Meneco.
 1. The **Blastp** step will check with Blastp against the species proteome and optionally 
 with an additional Tblastn against the species genome if protein sequences associated
 with reactions lead to a blast hit.
-2. The **Holobiont** step will check from holobiont networks if the reaction is found
-in at least 1 network. It can make the hypothesis of a potential metabolic complementarity 
-of the species and its holobiont to produce a target metabolite.
-3. The **AuCoMe** step will check in networks of close related species by phylogeny 
-if the reactions are found in at least 1 network. It can make the hypothesis of a reaction
-that can be associated with this group of species and that should juste be messed in the
-species genome annotation.
-4. The **Fill** step will only add reactions left to complete the Gap-Filling.
+2. The **Enrichment** step will check if reactions are found in a group of species given *(per 
+example : close species in a phylogenetic sens, holobiont species, ...)*
+3. The **Fill** step will only add reactions left to complete the Gap-Filling.
 
 It can also be used for a unique Meneco run using only the `meneval --fill` step.
 
@@ -65,10 +60,7 @@ meneval --files
 meneval --blastp
 ```
 ```commandline
-meneval --holobiont
-```
-```commandline
-meneval --aucome --group=group
+meneval --enrich Group
 ```
 ```commandline
 meneval --fill
