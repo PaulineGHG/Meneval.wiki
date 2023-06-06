@@ -10,34 +10,51 @@ Files that must be placed in the correct folders after `meneval --init` command 
 
 ```
 |- Input
-    |- AuCoMe
-        |- reactions.tsv            OPTIONAL (AuCoMe)
-        |- group_template.tsv       OPTIONAL (Group specification in AuCoMe)
     |- DataBase
-        |- <database>.padmet        REQUIRED
-        |- <prot70>.fasta           REQUIRED
-    |- Holobiont
-        |- reactions.tsv            OPTIONAL (Holobiont)
+        |- <database>.padmet            REQUIRED
+        |- <prot70>.fasta               REQUIRED
+    |- Enrichment
+        |- <G1_name>                    OPTIONAL (Enrichment = G1_name)
+            |- reactions.tsv            OPTIONAL (Enrichment = G1_name) \
+            OR                                                           |
+            |- <G1_species1>.padmet     OPTIONAL (Enrichment = G1_name)  | At least 1
+            |- <G1_species2>.padmet     OPTIONAL (Enrichment = G1_name)  | of the 3
+            |- ...                                                       | options
+            OR                                                           | REQUIRED for
+            |- <G1_species1>.sbml       OPTIONAL (Enrichment = G1_name)  | <G1_name>
+            |- <G1_species2>.sbml       OPTIONAL (Enrichment = G1_name)  |
+            |- ...                                                      /
+        |- <G2_name>                    OPTIONAL (Enrichment = G2_name)
+            ....
     |- Networks
-        |- <species>.padmet         REQUIRED
+        |- <species>.padmet             REQUIRED \  At least 1 of 
+        OR                                        | the 2 options
+        |- <species>.sbml               REQUIRED /  REQUIRED
     |- Seeds
-        |- seeds.tsv                REQUIRED
-        |- artefacts.tsv            REQUIRED
+        |- seeds.tsv                    REQUIRED
+        |- artefacts.tsv                REQUIRED
     |- Species_seq
-        |- <species>.faa            OPTIONAL (Blastp)
-        |- <species>.fna            OPTIONAL (Blastp + Tblastn) 
+        |- <species>.faa                OPTIONAL (Blastp)
+        |- <species>.fna                OPTIONAL (Blastp + Tblastn) 
     |- Targets
-        |- targets.tsv              REQUIRED
+        |- targets.tsv                  REQUIRED
 ```
 
 ## REQUIRED
 
 ### Networks
 
-- A `<species>.padmet` network at padmet format with the `.pademt` extension.
+- A `<species>.padmet` network at PADMET format with the `.pademt` extension.
   - Stored in `Input/Networks/` folder
-  - Example of such a file here : [species.padmet](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/Networks/CFT073.padmet) 
+  - Example of such a file here : 
+[species.padmet](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/Networks/CFT073.padmet) 
 
+OR
+
+- A `<species>.sbml` network at SBML format with the `.sbml` extension.
+  - Stored in `Input/Networks/` folder
+  - Example of such a file here : 
+[species.sbml](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/Networks/CFT073.sbml) 
 
 ### Seeds
 
@@ -122,11 +139,103 @@ They are complete so can be downloaded to be used for Meneval runs.
   - Example of such a file here : [species.fna](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/Species_seq/CFT073.fna) 
 
 
-### Holobiont
+### Enrichment
 
-**If Holobiont step :** 
-- The `reactions.tsv` file comparing holobiont padmet networks desired.
-  - Stored in `Input/Holobiont/` folder
+**If Enrichment step :** 
+
+#### Folders required
+
+For each group of species wanted to be used in **Enrichment** step, a dedicated folder must be
+created in `Input/Enrichment/` folder.
+
+Per example, if we want to do the step for 3 groups : `Group1`, `Group2` and `Group3`
+These following folders has to be created :
+
+```
+|- Input
+    |-Enrichment
+        |- Group1
+        |- Group2
+        |- Group3
+```
+
+#### Files required
+
+For each group folder, 3 possible options of input files have to be placed :
+
+1. **SBML Networks**
+
+For this 1st option, SBML format Networks with `.sbml` extension must be placed in each
+group folder.
+
+Example :
+
+```
+|- Input
+    |-Enrichment
+        |- Group1
+            |- <G1_species1>.sbml
+            |- <G1_species2>.sbml
+            |- <G1_species3>.sbml
+        |- Group2
+            |- <G2_species1>.sbml
+            |- <G2_species2>.sbml
+        |- Group3
+            |- <G3_species1>.sbml
+            |- <G3_species2>.sbml
+            |- <G3_species3>.sbml
+            |- <G3_species4>.sbml
+```
+
+*(The SBML networks can also be placed in a `SBML` sub-folder in each group folder.
+But they will be placed in a such folder anyway during `check` step.)*
+
+2. **PADMET Networks**
+
+For this 2nd option, PADMET format Networks with `.padmet` extension must be placed in each
+group folder.
+
+Example :
+
+```
+|- Input
+    |-Enrichment
+        |- Group1
+            |- <G1_species1>.padmet
+            |- <G1_species2>.padmet
+            |- <G1_species3>.padmet
+        |- Group2
+            |- <G2_species1>.padmet
+            |- <G2_species2>.padmet
+        |- Group3
+            |- <G3_species1>.padmet
+            |- <G3_species2>.padmet
+            |- <G3_species3>.padmet
+            |- <G3_species4>.padmet
+```
+
+*(The PADMET networks can also be placed in a `PADMET` sub-folder in each group folder.
+But they will be placed in a such folder anyway during `check` step.)*
+
+3. **TSV Reactions file**
+
+For this 3rd option, `reactions.tsv` TSV files must be placed in each
+group folder.
+
+Example :
+
+```
+|- Input
+    |-Enrichment
+        |- Group1
+            |- reactions.tsv
+        |- Group2
+            |- reactions.tsv
+        |- Group3
+            |- reactions.tsv
+```
+
+The `reactions.tsv` file compare padmet networks of each species of each group desired.
 
 This file compare all the reactions present in different networks.
 It can be obtained by running the command :
@@ -135,18 +244,4 @@ It can be obtained by running the command :
 padmet compare_padmet --padmet=IN_DIR --output=OUT_DIR --padmetRef=DATABASE.padmet -v
 ```
 
-The `IN_DIR` filled by all the padmet networks of the desired holobiont species. 
-
-### AuCoMe
-
-**If AuCoMe step :**
-- The `reactions.tsv` file obtained with `padmet compare_padmet` script on all species related to the studied species. Can be obtained from the same run of the studied species or not. Ideally should be species with a close taxonomy to the studied species.
-  - Stored in `Input/AuCoMe/` folder
-  - Example of such a file here : [reactions.tsv](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/AuCoMe/reactions.tsv)
-
-**If group specification for AuCoMe step :**
-- The `group_template.tsv` file from `aucome analysis` step specifying which species correspond to which group of species (ex : taxonomic group)
-  - Stored in `Input/AuCoMe/` folder
-  - Example of such a file here : [group_template.tsv](https://github.com/PaulineGHG/Meneval/blob/main/tests/Final_run/Input/AuCoMe/group_template.tsv)
-
-
+The `IN_DIR` filled by all the padmet networks of the desired group species. 
