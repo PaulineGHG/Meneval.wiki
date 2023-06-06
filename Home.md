@@ -27,7 +27,7 @@ It can also be used for a unique Meneco run using only the `meneval --fill` step
   - Meneco>=2.0.2
 
 
-- Coned packages required :
+- Cloned packages required :
   - aucomana : https://github.com/PaulineGHG/aucomana.git
   - padmet : https://github.com/AuReMe/padmet.git
 
