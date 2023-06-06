@@ -33,8 +33,8 @@ protein-seq-ids-reduced-70.seq MetaCyc file.
 
 The filled networks of this step are :
  
-- `Output/Networks/PADMET/2_gapfilling_blastp.padmet`
-- `Output/Networks/SBML/2_gapfilling_blastp.sbml`
+- `Output/Networks/PADMET/<num>_BLASTP.padmet`
+- `Output/Networks/SBML/<num>_BLASTP.sbml`
 
 ### Results
 
@@ -49,6 +49,8 @@ The results, logs, and sequences are stored in :
 
 The Meneco run will propose a set of union of reaction permitting to fill the gap in the
 species network.
+
+The species network used will be the last network filled. (`<num-1>_<step_name>.sbml`)
 
 **2. Get UNIPROT sequences linked to reactions**
 

@@ -1,7 +1,7 @@
-# Holobiont Step
+# Enrichment Step
 
 ```commandline
-meneval --holobiont
+meneval --enrich Group_name
 ```
 ## Requirements
 
@@ -9,7 +9,8 @@ meneval --holobiont
 
 To run this step the file :
 
-- `reactions.tsv` must be placed in `Input/Holobiont/` folder.
+- `reactions.tsv` must have been created in `Input/Enrichment/Group_name/` folder, for 
+each group.
 
 
 ## Outputs
@@ -18,14 +19,14 @@ To run this step the file :
 
 The filled networks of this step are :
  
-- `Output/Networks/PADMET/3_gapfilling_holobiont.padmet`
-- `Output/Networks/SBML/3_gapfilling_holobiont.sbml`
+- `Output/Networks/PADMET/<num>_Group_name_ENRICHMENT.padmet`
+- `Output/Networks/SBML/<num>_Group_name_ENRICHMENT.sbml`
 
 ### Results
 
 The results and logs are stored in :
 
-- `Output/Holobiont/` folder
+- `Output/Enrichment/Group_name/` folder
 
 ## Functioning
 
@@ -34,7 +35,7 @@ The results and logs are stored in :
 The Meneco run will propose a set of union of reaction permitting to fill the gap in the
 species network. 
 
-The species network used will be the last network filled. (`1_base` or `2_gapfilling_blastp`)
+The species network used will be the last network filled. (`<num-1>_<step_name>.sbml`)
 
 **2. Holobiont reactions search**
 

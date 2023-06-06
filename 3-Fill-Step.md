@@ -15,8 +15,8 @@ No additional files required for this step.
 
 The filled networks of this step are :
  
-- `Output/Networks/PADMET/5_gapfilling_final.padmet`
-- `Output/Networks/SBML/5_gapfilling_final.sbml`
+- `Output/Networks/PADMET/<num>_FILL.padmet`
+- `Output/Networks/SBML/<num>_FILL.sbml`
 
 ### Results
 
@@ -32,8 +32,7 @@ Summary of all Meneco runs will be created after this step :
 The Meneco run will propose a set of union of reaction permitting to fill the gap in the
 species network. 
 
-The species network used will be the last network filled. (`1_base` or `2_gapfilling_blastp` 
-or `3_gapfilling_holobiont` or `4_gapfilling_aucome.padmet`)
+The species network used will be the last network filled. (`<num-1>_<step_name>.sbml`)
 
 **2. AuCoMe reactions search**
 
