@@ -9,9 +9,10 @@ The workflow command will execute all this step depending on which files are giv
 - `meneval --check`
 - `meneval --files`
 - `meneval --blastp`
-- `meneval --holobiont`
-- `meneval --aucome`
+- `meneval --enrich Group_name`
 - `meneval --fill`
+
+The different groups of **Enrichment** step will be run in a random order.
 
 ### Preparation
 The `meneval --init` must be run before executing the workflow command to allow referring all
